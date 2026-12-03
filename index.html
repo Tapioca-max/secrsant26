@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <script>{const m=matchMedia("(pointer:coarse)").matches||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);if(!m)document.documentElement.classList.add("pc")}</script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, interactive-widget=resizes-visual">
 <title>Secret Santa</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
 <style>html,body{margin:0;background:#b3121c;height:100%;overflow:hidden;overscroll-behavior:none}#stage{position:fixed;inset:0;overflow:hidden}
@@ -134,7 +134,7 @@ button:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
           <div style="position: absolute; left: 6px; right: 6px; top: 0; height: 14px; border-radius: 0 0 8px 8px; background: #0e4a22"></div>
           <div style="position: absolute; left: 50%; top: 0; bottom: 0; width: 30px; margin-left: -15px; background: repeating-linear-gradient(0deg, #fff 0 8px, #d6131f 8px 16px)"></div>
         </div>
-        <div id="lidwrap" class="lidwrap" style="position: absolute; left: 0; right: 0; bottom: 142px; height: 46px; transform-origin: 20% 100%">
+        <div id="lidwrap" class="lidwrap" style="position: absolute; left: 0; right: 0; bottom: 134px; height: 46px; transform-origin: 20% 100%">
         <div id="lidlift" style="position:absolute;inset:0;transition:transform .3s">
         <div id="lid" class="lid" style="position: absolute; left: 0; right: 0; bottom: 0; height: 46px; background: #26a050; border-radius: 10px; box-shadow: 0 6px 0 rgba(0,0,0,.15)">
           <div style="position: absolute; left: 50%; top: 0; bottom: 0; width: 30px; margin-left: -15px; background: #fff"></div>
@@ -179,7 +179,16 @@ button:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
 </div>
 <script>
 {
-const fit=()=>{const r=document.getElementById('root'),vv=window.visualViewport,iw=vv?vv.width:innerWidth,ih=vv?vv.height:innerHeight,s=Math.min(iw/360,ih/844);r.style.width=(iw/s)+'px';r.style.height=(ih/s)+'px';r.style.transform='scale('+s+')';};fit();addEventListener('resize',fit);if(window.visualViewport)visualViewport.addEventListener('resize',fit);
+let W0=0,H0=0;
+const fit=()=>{const r=document.getElementById('root'),st=document.getElementById('stage'),inp=document.getElementById('code'),fm=document.getElementById('f'),vv=window.visualViewport;
+ const kb=document.activeElement===inp, iw=innerWidth, ih=innerHeight, vh=vv?vv.height:ih;
+ if(iw!==W0||!kb||ih>H0){W0=iw;H0=Math.max(kb?H0:0,ih);}
+ const s=Math.min(W0/360,H0/844);r.style.width=(W0/s)+'px';r.style.height=(H0/s)+'px';r.style.transform='scale('+s+')';
+ let shift=0;if(kb&&fm&&fm.offsetParent){const bottom=(fm.offsetTop+fm.offsetHeight)*s;shift=Math.max(0,bottom+12-vh);}
+ st.style.top=(vv?vv.offsetTop:0)+'px';st.style.height=H0+'px';st.style.bottom='auto';
+ r.style.transition='top .25s';r.style.top=(-shift)+'px';};
+fit();addEventListener('resize',fit);if(window.visualViewport){visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit);}
+document.addEventListener('focusin',()=>setTimeout(fit,50));document.addEventListener('focusout',()=>setTimeout(fit,50));
 const E=[{"s": "HPmF+IqQSasb0bLEZalCpA==", "i": "XcvdmsbQv9rHlAZ6", "c": "tlMI3FaFmPrQ7kJkDWm8bH715hk5DXzmqh2BgQ=="}, {"s": "CKVuEc832Xlp2f4g/yrB0A==", "i": "KS5O6bgh/y9YoHZ7", "c": "e7Lf5Mw0Ofholp05VrQnUlGw7rNj3gLEd+bn5w=="}, {"s": "lWRpxMozG1EWP1vLX53QsA==", "i": "vc2EF7Az123VSZAL", "c": "yTyxZ0ZrULISlRThSR4Fe3d+V8XAScxBk2aZoES2fg=="}, {"s": "QVaTJN+VYeTqkkTQVuz0Og==", "i": "1Ow30aZ0qovuyqN1", "c": "qeBrpKpheJ3GailLQHIObpSMJmRxztnY5kALrA=="}, {"s": "MNRhxzoNm/VR+qIsfs5tEA==", "i": "KRktsya1IR7G3igC", "c": "AT2EFSTP83QWUq0FsUPFY+lsuJnospAGcaUj"}, {"s": "Qvj6l2qpjbkslltJDn0owg==", "i": "YnR7TJwRvnmKWHoW", "c": "QuZ3Or+jk1+GG218b81ZRhCCb6gQgwe6O/owsIruSgx6"}, {"s": "P3o/eWal/eIsEjLRO+rlGA==", "i": "CP3gP2GfwN9kSy+S", "c": "RC7hh9wNeI5t1/+BfNtt/1C23rdS7504K28m"}, {"s": "RAUayurxMGB/K3B97b5XvA==", "i": "eGluEpcZLm2kvkII", "c": "vqNM9hkepUVJbZ47upI7cLaBUrXPfXhIJNBmoA=="}, {"s": "nkKXkIx0CtGzAexl33Nilw==", "i": "77UrXMnplNuYZ8Uu", "c": "EEVvIZpIfCFQJujLUrmg5clJtNadw/gOdhGUxERI"}, {"s": "PaSJF2//mCpL0+z9LBIcWg==", "i": "6r22UTEWh/U4kb5N", "c": "NGdbuHHq5alC9UwaAINdKj0S6zZ1tyhrNR8="}];
 const FAKES=["Marine Le Pen","Éric Zemmour","Jordan Bardella","Nicolas Sarkozy"];
 const NEED=6;
