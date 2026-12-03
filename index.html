@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Secret Santa</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
-<style>html,body{margin:0;background:#8e0d15}body{overflow:hidden;height:100vh}
+<style>html,body{margin:0;background:#b3121c;height:100%;overflow:hidden;overscroll-behavior:none}#stage{position:fixed;inset:0;overflow:hidden}
 .gate{display:none;position:fixed;inset:0;z-index:9;background:#b3121c;color:#fff;align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;padding:24px;font:600 22px/1.35 Fraunces,Georgia,serif}
 .gate small{font:400 15px/1.5 Inter,sans-serif;color:#ffe3e3}
 @media (orientation:landscape) and (max-height:520px){#rot{display:flex}}
@@ -53,7 +53,8 @@ button:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
 <body>
 <div id="rot" class="gate"><svg aria-hidden="true" width="56" height="54" viewBox="0 0 44 42"><path d="M22 2 L27.6 15.2 L42 16.4 L31 25.8 L34.4 40 L22 32.4 L9.6 40 L13 25.8 L2 16.4 L16.4 15.2 Z" fill="#ffd166" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"></path></svg>Tourne ton téléphone<small>Le Secret Santa se joue en mode portrait.</small></div>
 <div id="pc" class="gate"><svg aria-hidden="true" width="56" height="54" viewBox="0 0 44 42"><path d="M22 2 L27.6 15.2 L42 16.4 L31 25.8 L34.4 40 L22 32.4 L9.6 40 L13 25.8 L2 16.4 L16.4 15.2 Z" fill="#ffd166" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"></path></svg>Le Secret Santa du Père Sacha<small>Ouvre ce lien sur ton téléphone pour découvrir ton tirage.</small></div>
-<div id="root" style="position: fixed; left: 0; top: 0; width: 390px; height: 844px; overflow: hidden; transform-origin: 0 0; background: #b3121c; color: #fff; font-family: Inter, system-ui, sans-serif; box-sizing: border-box">
+<div id="stage">
+<div id="root" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; overflow: hidden; transform-origin: 0 0; background: #b3121c; color: #fff; font-family: Inter, system-ui, sans-serif; box-sizing: border-box">
 
   <svg aria-hidden="true" width="100%" height="110" viewBox="0 734 390 110" preserveAspectRatio="none" style="position: absolute; left: 0; right: 0; bottom: 0; pointer-events: none"><path d="M0 760 C60 730 120 750 190 738 C260 726 320 748 390 734 L390 844 L0 844 Z" fill="#fff"></path><path d="M0 790 C80 776 150 792 230 782 C300 774 350 788 390 780" fill="none" stroke="#e6eef2" stroke-width="3"></path></svg>
 
@@ -142,12 +143,6 @@ button:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
         </div>
         </div>
       </button>
-      <div class="sc-showReal hide">
-        <div style="position: relative; z-index: 2; margin-top: 14px; width: 214px; padding: 12px 14px 6px; border-radius: 18px; background: #fff; color: #8e0d15; text-align: center; box-shadow: 0 8px 20px rgba(60,0,0,.35)">
-          <p style="margin: 0; font-size: 14px; line-height: 1.35; font-weight: 600">Garde le secret jusqu'à l'échange des cadeaux.</p>
-          <button id="reset" style="height: 40px; padding: 0 14px; border: 0; background: none; color: #1f8a43; text-decoration: underline; font-size: 15px; font-weight: 600; font-family: Inter, sans-serif; cursor: pointer">Masquer</button>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -181,9 +176,10 @@ button:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
   </div>
 
 </div>
+</div>
 <script>
 {
-const fit=()=>{const r=document.getElementById('root'),iw=innerWidth,ih=innerHeight,s=Math.min(iw/360,ih/844);r.style.width=(iw/s)+'px';r.style.height=Math.max(844,ih/s)+'px';r.style.transform='scale('+s+')';};fit();addEventListener('resize',fit);
+const fit=()=>{const r=document.getElementById('root'),vv=window.visualViewport,iw=vv?vv.width:innerWidth,ih=vv?vv.height:innerHeight,s=Math.min(iw/360,ih/844);r.style.width=(iw/s)+'px';r.style.height=(ih/s)+'px';r.style.transform='scale('+s+')';};fit();addEventListener('resize',fit);if(window.visualViewport)visualViewport.addEventListener('resize',fit);
 const E=[{"s": "HPmF+IqQSasb0bLEZalCpA==", "i": "XcvdmsbQv9rHlAZ6", "c": "tlMI3FaFmPrQ7kJkDWm8bH715hk5DXzmqh2BgQ=="}, {"s": "CKVuEc832Xlp2f4g/yrB0A==", "i": "KS5O6bgh/y9YoHZ7", "c": "e7Lf5Mw0Ofholp05VrQnUlGw7rNj3gLEd+bn5w=="}, {"s": "lWRpxMozG1EWP1vLX53QsA==", "i": "vc2EF7Az123VSZAL", "c": "yTyxZ0ZrULISlRThSR4Fe3d+V8XAScxBk2aZoES2fg=="}, {"s": "QVaTJN+VYeTqkkTQVuz0Og==", "i": "1Ow30aZ0qovuyqN1", "c": "qeBrpKpheJ3GailLQHIObpSMJmRxztnY5kALrA=="}, {"s": "MNRhxzoNm/VR+qIsfs5tEA==", "i": "KRktsya1IR7G3igC", "c": "AT2EFSTP83QWUq0FsUPFY+lsuJnospAGcaUj"}, {"s": "Qvj6l2qpjbkslltJDn0owg==", "i": "YnR7TJwRvnmKWHoW", "c": "QuZ3Or+jk1+GG218b81ZRhCCb6gQgwe6O/owsIruSgx6"}, {"s": "P3o/eWal/eIsEjLRO+rlGA==", "i": "CP3gP2GfwN9kSy+S", "c": "RC7hh9wNeI5t1/+BfNtt/1C23rdS7504K28m"}, {"s": "RAUayurxMGB/K3B97b5XvA==", "i": "eGluEpcZLm2kvkII", "c": "vqNM9hkepUVJbZ47upI7cLaBUrXPfXhIJNBmoA=="}, {"s": "nkKXkIx0CtGzAexl33Nilw==", "i": "77UrXMnplNuYZ8Uu", "c": "EEVvIZpIfCFQJujLUrmg5clJtNadw/gOdhGUxERI"}, {"s": "PaSJF2//mCpL0+z9LBIcWg==", "i": "6r22UTEWh/U4kb5N", "c": "NGdbuHHq5alC9UwaAINdKj0S6zZ1tyhrNR8="}];
 const FAKES=["Marine Le Pen","Éric Zemmour","Jordan Bardella","Nicolas Sarkozy"];
 const NEED=6;
@@ -231,7 +227,7 @@ $("gift").addEventListener("click",()=>{if(phase!=="closed")return;hits++;
   $("lidlift").style.transform=`translateY(-${hits*3}px) rotate(-${hits}deg)`;$("hint").textContent=tease[Math.min(hits,tease.length-1)];return}
  $("lidwrap").className="lidwrap";setPhase("fake");
  timers.push(setTimeout(()=>setPhase("swap"),450),setTimeout(()=>setPhase("shut"),1050),setTimeout(()=>setPhase("real"),1900));});
-$("reset").addEventListener("click",()=>{timers.forEach(clearTimeout);timers=[];input.value="";$("target").textContent="";$("giver").textContent="";hits=0;setPhase("closed");toggle("isGift",false);toggle("isCode",true);slots();});
+if($("reset"))$("reset").addEventListener("click",()=>{timers.forEach(clearTimeout);timers=[];input.value="";$("target").textContent="";$("giver").textContent="";hits=0;setPhase("closed");toggle("isGift",false);toggle("isCode",true);slots();});
 }
 </script>
 </body>
